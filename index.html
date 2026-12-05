@@ -228,9 +228,36 @@
   .float-wa svg{width:28px;height:28px}
   .float-wa.hide{opacity:0;pointer-events:none}
 
-  .rv{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
+  /* ===== Entradas al hacer scroll ===== */
+  :root{--ease-out:cubic-bezier(.2,.7,.2,1);--ease-io:cubic-bezier(.65,0,.35,1)}
+  .rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease-out),transform 1s var(--ease-out);transition-delay:var(--dl,0ms)}
   .rv.in{opacity:1;transform:none}
-  @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.strip div{animation:none}html{scroll-behavior:auto}}
+  /* cascada: el contenedor no se mueve, sus elementos entran uno por uno */
+  .stagger.rv{opacity:1;transform:none}
+  .stagger > *{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease-out),transform .9s var(--ease-out),background .3s;transition-delay:calc(var(--i,0) * 110ms)}
+  .stagger.in > *{opacity:1;transform:none}
+  .stagger.done > *{transition-delay:0ms}
+  .services .service:hover{transform:translateY(-4px)}
+  /* marcos de foto: se descubren de abajo hacia arriba y la foto se asienta */
+  .reveal-img{clip-path:inset(100% 0 0 0);transition:clip-path 1.2s var(--ease-io);transition-delay:calc(var(--i,0) * 110ms + 80ms)}
+  .reveal-img img{transform:scale(1.18);transition:transform 1.6s var(--ease-out);transition-delay:calc(var(--i,0) * 110ms + 80ms)}
+  .in .reveal-img{clip-path:inset(0 0 0 0)}
+  .in .reveal-img img{transform:none}
+  .done .reveal-img img{transition:transform .6s var(--ease-out);transition-delay:0ms}
+  /* portada: el arco de en medio primero, luego los dos de los lados */
+  .hero.snap,.hero.snap *{transition:none!important}
+  .hero-arches.rv{opacity:1;transform:none}
+  .hero-arches .arch{clip-path:inset(100% 0 0 0);transform:translateY(40px);transition:clip-path 1.3s var(--ease-io),transform 1.3s var(--ease-out)}
+  .hero-arches .arch img{transform:scale(1.2);transition:transform 1.8s var(--ease-out)}
+  .hero-arches.in .arch{clip-path:inset(0 0 0 0);transform:none}
+  .hero-arches.in .arch img{transform:none}
+  .hero-arches .arch:nth-child(2),.hero-arches .arch:nth-child(2) img{transition-delay:0ms}
+  .hero-arches .arch:nth-child(1),.hero-arches .arch:nth-child(1) img{transition-delay:300ms}
+  .hero-arches .arch:nth-child(3),.hero-arches .arch:nth-child(3) img{transition-delay:450ms}
+  /* comparador de antes y después: se descubre como los arcos */
+  .compare.rv{opacity:1;transform:none;clip-path:inset(100% 0 0 0);transition:clip-path 1.3s var(--ease-io)}
+  .compare.rv.in{clip-path:inset(0 0 0 0)}
+  @media(prefers-reduced-motion:reduce){.rv,.stagger > *{opacity:1!important;transform:none!important}.reveal-img,.hero-arches .arch,.compare.rv{clip-path:none!important;transform:none!important}.reveal-img img,.hero-arches .arch img{transform:none!important}.strip div{animation:none}html{scroll-behavior:auto}}
 
   /* ===== Entrada animada: aparece la bañera, Terry brinca, se echa un clavado y del salpicón sale el logo ===== */
   #intro{--dw:min(200px,36vw);--tw:min(360px,64vw);position:fixed;inset:0;z-index:100;background:var(--caramel);display:grid;place-items:center;overflow:hidden;transition:opacity .5s ease}
@@ -381,21 +408,21 @@
 
   <section id="bano">
     <div class="wrap">
-      <div class="center rv"><span class="kicker">El baño completo</span><h2 class="serif">Seis pasos, <i>ninguna prisa.</i></h2><p>Todo esto viene incluido en cada baño.</p></div>
-      <ol class="timeline">
-        <li class="rv"><small>uno</small><h3>Lo recibimos</h3><p>Pasamos por él a tu puerta o lo traes a la estética.</p></li>
-        <li class="rv"><small>dos</small><h3>Deslanado en seco</h3><p>Sin el pelo muerto no se hacen nudos al mojarlo.</p></li>
-        <li class="rv"><small>tres</small><h3>Uñas y oídos</h3><p>Corte de uñas y limpieza suave de oídos.</p></li>
-        <li class="rv"><small>cuatro</small><h3>Baño con masaje</h3><p>Shampoo para su tipo de pelo y doble enjuague.</p></li>
-        <li class="rv"><small>cinco</small><h3>Secado completo</h3><p>Sin humedad, que es lo que provoca hongos.</p></li>
-        <li class="rv"><small>seis</small><h3>Listo para casa</h3><p>Con perfume, pañoleta y foto para ti.</p></li>
+      <div class="center rv stagger"><span class="kicker">El baño completo</span><h2 class="serif">Seis pasos, <i>ninguna prisa.</i></h2><p>Todo esto viene incluido en cada baño.</p></div>
+      <ol class="timeline rv stagger">
+        <li><small>uno</small><h3>Lo recibimos</h3><p>Pasamos por él a tu puerta o lo traes a la estética.</p></li>
+        <li><small>dos</small><h3>Deslanado en seco</h3><p>Sin el pelo muerto no se hacen nudos al mojarlo.</p></li>
+        <li><small>tres</small><h3>Uñas y oídos</h3><p>Corte de uñas y limpieza suave de oídos.</p></li>
+        <li><small>cuatro</small><h3>Baño con masaje</h3><p>Shampoo para su tipo de pelo y doble enjuague.</p></li>
+        <li><small>cinco</small><h3>Secado completo</h3><p>Sin humedad, que es lo que provoca hongos.</p></li>
+        <li><small>seis</small><h3>Listo para casa</h3><p>Con perfume, pañoleta y foto para ti.</p></li>
       </ol>
     </div>
   </section>
 
   <section id="antes-despues">
     <div class="wrap ba">
-      <div class="ba-text rv">
+      <div class="ba-text rv stagger">
         <span class="kicker">Antes y después</span>
         <h2 class="serif">Desliza y mira <i>el cambio.</i></h2>
         <p>Así llegan y así se van. Mueve la línea para comparar.</p>
@@ -416,18 +443,18 @@
 
   <section id="servicios">
     <div class="wrap">
-      <div class="center rv"><span class="kicker">Servicios</span><h2 class="serif">Elige cómo <i>consentirlo.</i></h2><p>El precio depende del tamaño y del pelo. Te lo damos exacto al agendar.</p></div>
-      <div class="services">
-        <article class="service rv"><div class="arch"><img src="img/perritos/pug.jpg" alt="Pug feliz después de su baño" loading="lazy"></div><span class="tag">El esencial</span><h3>Baño completo</h3><p>Los seis pasos, de principio a fin.</p><a href="#cita" class="btn" data-pick="Baño completo">Agendar este</a></article>
-        <article class="service rv"><div class="arch"><img src="img/perritos/poodle.jpg" alt="Poodle con corte nuevo y pañoleta" loading="lazy"></div><span class="tag">El más pedido</span><h3>Baño y corte</h3><p>El baño completo más corte de raza o a tu gusto.</p><a href="#cita" class="btn" data-pick="Baño y corte">Agendar este</a></article>
-        <article class="service rv"><div class="arch"><img src="img/perritos/maya-perrito.jpg" alt="Maya, shih tzu, en la estética Terry's Groomer" loading="lazy"></div><span class="tag">Para consentirlo</span><h3>Spa completo</h3><p>Baño, corte, mascarilla hidratante y patitas consentidas.</p><a href="#cita" class="btn" data-pick="Spa completo">Agendar este</a></article>
+      <div class="center rv stagger"><span class="kicker">Servicios</span><h2 class="serif">Elige cómo <i>consentirlo.</i></h2><p>El precio depende del tamaño y del pelo. Te lo damos exacto al agendar.</p></div>
+      <div class="services rv stagger">
+        <article class="service"><div class="arch reveal-img"><img src="img/perritos/pug.jpg" alt="Pug feliz después de su baño" loading="lazy"></div><span class="tag">El esencial</span><h3>Baño completo</h3><p>Los seis pasos, de principio a fin.</p><a href="#cita" class="btn" data-pick="Baño completo">Agendar este</a></article>
+        <article class="service"><div class="arch reveal-img"><img src="img/perritos/poodle.jpg" alt="Poodle con corte nuevo y pañoleta" loading="lazy"></div><span class="tag">El más pedido</span><h3>Baño y corte</h3><p>El baño completo más corte de raza o a tu gusto.</p><a href="#cita" class="btn" data-pick="Baño y corte">Agendar este</a></article>
+        <article class="service"><div class="arch reveal-img"><img src="img/perritos/maya-perrito.jpg" alt="Maya, shih tzu, en la estética Terry's Groomer" loading="lazy"></div><span class="tag">Para consentirlo</span><h3>Spa completo</h3><p>Baño, corte, mascarilla hidratante y patitas consentidas.</p><a href="#cita" class="btn" data-pick="Spa completo">Agendar este</a></article>
       </div>
     </div>
   </section>
 
   <section id="cita">
     <div class="wrap">
-      <div class="center rv" style="margin-bottom:40px"><span class="kicker">Agenda</span><h2 class="serif">Cuéntanos de <i>tu perro.</i></h2><p>Unas preguntas rápidas y el mensaje se escribe solo.</p></div>
+      <div class="center rv stagger" style="margin-bottom:40px"><span class="kicker">Agenda</span><h2 class="serif">Cuéntanos de <i>tu perro.</i></h2><p>Unas preguntas rápidas y el mensaje se escribe solo.</p></div>
 
       <div class="wizard rv" id="wizard">
         <div class="dots" id="dots"></div>
@@ -486,16 +513,16 @@
 
   <section id="perritos">
     <div class="wrap">
-      <div class="center rv"><span class="kicker">Clientes</span><h2 class="serif">Recién <i>bañaditos.</i></h2><p>Algunos de los perritos que han pasado por Terry's.</p></div>
-      <div class="gallery rv">
-        <figure class="tall arch"><img src="img/perritos/zeuz-perrito.jpg" alt="Zeuz en la estética Terry's Groomer" loading="lazy" style="object-position:50% 0"><figcaption>Zeuz</figcaption></figure>
-        <figure><img src="img/perritos/dos-amigos.jpg" alt="Dos perritos con pañoletas mexicanas" loading="lazy"></figure>
-        <figure class="tall"><img src="img/perritos/shih-tzu-pelo-largo.jpg" alt="Shih tzu de pelo largo en la mesa de grooming" loading="lazy"></figure>
-        <figure><img src="img/perritos/shiba.jpg" alt="Shiba inu sonriendo" loading="lazy"></figure>
-        <figure><img src="img/perritos/pug.jpg" alt="Pug con pañoleta rosa" loading="lazy"></figure>
-        <figure class="tall arch"><img src="img/perritos/maya-perrito.jpg" alt="Maya, shih tzu" loading="lazy"><figcaption>Maya</figcaption></figure>
-        <figure><img src="img/perritos/schnauzer-blanco.jpg" alt="Perrito blanco con pañoleta" loading="lazy"></figure>
-        <figure><img src="img/perritos/poodle.jpg" alt="Poodle con pañoleta mexicana" loading="lazy"></figure>
+      <div class="center rv stagger"><span class="kicker">Clientes</span><h2 class="serif">Recién <i>bañaditos.</i></h2><p>Algunos de los perritos que han pasado por Terry's.</p></div>
+      <div class="gallery rv stagger">
+        <figure class="tall arch reveal-img"><img src="img/perritos/zeuz-perrito.jpg" alt="Zeuz en la estética Terry's Groomer" loading="lazy" style="object-position:50% 0"><figcaption>Zeuz</figcaption></figure>
+        <figure class="reveal-img"><img src="img/perritos/dos-amigos.jpg" alt="Dos perritos con pañoletas mexicanas" loading="lazy"></figure>
+        <figure class="tall reveal-img"><img src="img/perritos/shih-tzu-pelo-largo.jpg" alt="Shih tzu de pelo largo en la mesa de grooming" loading="lazy"></figure>
+        <figure class="reveal-img"><img src="img/perritos/shiba.jpg" alt="Shiba inu sonriendo" loading="lazy"></figure>
+        <figure class="reveal-img"><img src="img/perritos/pug.jpg" alt="Pug con pañoleta rosa" loading="lazy"></figure>
+        <figure class="tall arch reveal-img"><img src="img/perritos/maya-perrito.jpg" alt="Maya, shih tzu" loading="lazy"><figcaption>Maya</figcaption></figure>
+        <figure class="reveal-img"><img src="img/perritos/schnauzer-blanco.jpg" alt="Perrito blanco con pañoleta" loading="lazy"></figure>
+        <figure class="reveal-img"><img src="img/perritos/poodle.jpg" alt="Poodle con pañoleta mexicana" loading="lazy"></figure>
       </div>
       <p class="rv" style="text-align:center;margin-top:34px"><a class="btn line" href="https://www.instagram.com/terrys_groomer" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Ver más en Instagram</a></p>
     </div>
@@ -520,7 +547,7 @@
             <a href="https://wa.me/528186849209" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
           </div>
         </div>
-        <div class="box card-digital rv">
+        <div class="box card-digital rv" style="--dl:160ms">
           <div>
             <span class="kicker">Tarjeta digital</span>
             <h3 class="serif">Guárdanos en tu celular.</h3>
@@ -538,8 +565,8 @@
 
   <section id="preguntas" style="padding-top:40px">
     <div class="wrap">
-      <div class="center rv"><span class="kicker">Preguntas</span><h2 class="serif">Antes de <i>agendar.</i></h2></div>
-      <div class="faq rv">
+      <div class="center rv stagger"><span class="kicker">Preguntas</span><h2 class="serif">Antes de <i>agendar.</i></h2></div>
+      <div class="faq rv stagger">
         <details><summary>¿Pasan por mi perro?</summary><p>Sí. Joel lo recoge en tu casa y te lo regresa al terminar. Si prefieres, también puedes llevarlo a la estética en Centrika.</p></details>
         <details><summary>¿Cuánto cuesta?</summary><p>Depende del tamaño, el pelo y el servicio. Arma tu cita arriba y te respondemos con el precio exacto.</p></details>
         <details><summary>¿Por qué deslanan antes de bañar?</summary><p>El pelo muerto, al mojarse, se enreda y forma nudos. Quitarlo en seco deja el secado parejo.</p></details>
@@ -554,7 +581,7 @@
     <div class="wrap">
       <span class="kicker">Terry's Groomer</span>
       <h2 class="serif rv">¿Ya le toca <i>su baño?</i></h2>
-      <div class="ctas rv"><a href="#cita" class="btn">Agendar ahora</a><a href="https://wa.me/528186849209" class="btn wa" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a></div>
+      <div class="ctas rv" style="--dl:160ms"><a href="#cita" class="btn">Agendar ahora</a><a href="https://wa.me/528186849209" class="btn wa" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a></div>
     </div>
   </div>
 </main>
@@ -680,7 +707,9 @@
       if (done) return; done = true;
       const heroLogo = document.querySelector('.hero .logo');
       const rest = hero.filter(el => el !== heroLogo);
-      rest.forEach(el => el.classList.remove('in'));
+      // reinicia la portada sin animar (está tapada por la entrada) para que entre en orden al descubrirse
+      const heroEl = document.querySelector('.hero');
+      heroEl.classList.add('snap'); rest.forEach(el => el.classList.remove('in')); void heroEl.offsetWidth; heroEl.classList.remove('snap');
       heroLogo.style.transition = 'none'; heroLogo.classList.add('in');
       const fly = intro.classList.contains('logo-on');
       if (fly) {
