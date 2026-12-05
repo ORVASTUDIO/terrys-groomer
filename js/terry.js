@@ -95,13 +95,19 @@
 
   // Aparición al hacer scroll. En los grupos .stagger cada elemento entra después del anterior (--i)
   $$(".stagger").forEach(g => [...g.children].forEach((c, i) => c.style.setProperty("--i", i)));
+  // Se repite cada vez: al salir de la pantalla se reinicia y al volver entra de nuevo
   const io = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
     const el = e.target;
-    el.classList.add("in"); io.unobserve(el);
-    // ya que entró todo, quitar los retrasos para que el hover responda al instante
-    if (el.classList.contains("stagger")) setTimeout(() => el.classList.add("done"), 400 + el.children.length * 110 + 1400);
-  }), { threshold: .12 });
+    if (e.isIntersecting && e.intersectionRatio >= .08) {
+      if (el.classList.contains("in")) return;
+      el.classList.add("in");
+      // ya que entró todo, quitar los retrasos para que el hover responda al instante
+      if (el.classList.contains("stagger")) { clearTimeout(el._done); el._done = setTimeout(() => el.classList.add("done"), 300 + el.children.length * 60 + 900); }
+    } else if (!e.isIntersecting) {
+      clearTimeout(el._done);
+      el.classList.remove("in", "done");
+    }
+  }), { threshold: [0, .08] });
   $$(".rv").forEach(el => io.observe(el));
 
   window.Cita = { state, required, filled: k => Array.isArray(state[k]) ? state[k].length > 0 : !!state[k] };
