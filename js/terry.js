@@ -93,9 +93,14 @@
     setTimeout(() => { toast.style.opacity = 0; toast.style.transform = "translate(-50%,16px)"; }, 2600);
   }));
 
-  // Aparición al hacer scroll
+  // Aparición al hacer scroll. En los grupos .stagger cada elemento entra después del anterior (--i)
+  $$(".stagger").forEach(g => [...g.children].forEach((c, i) => c.style.setProperty("--i", i)));
   const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    el.classList.add("in"); io.unobserve(el);
+    // ya que entró todo, quitar los retrasos para que el hover responda al instante
+    if (el.classList.contains("stagger")) setTimeout(() => el.classList.add("done"), 400 + el.children.length * 110 + 1400);
   }), { threshold: .12 });
   $$(".rv").forEach(el => io.observe(el));
 
