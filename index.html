@@ -307,7 +307,7 @@
 </head>
 <body>
 
-<!-- Entrada animada (una vez por visita; para verla otra vez agrega ?intro a la dirección) -->
+<!-- Entrada animada: sale cada vez que se carga la página -->
 <div id="intro" aria-hidden="true">
   <div class="stage" id="stage">
     <div class="tub tub-back" id="tub-back">
@@ -596,15 +596,15 @@
 
 <a class="float-wa" id="float-wa" href="https://wa.me/528186849209" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg><use href="#i-wa"/></svg></a>
 
-<script src="js/terry.js"></script>
+<script src="js/terry.js?v=4"></script>
 <script>
   // Entrada: aparece la bañera → Terry brinca de un lado a otro → clavado a la tina → salpicón → sale el logo → el logo sube a la portada
   (() => {
     const intro = document.getElementById('intro');
-    const force = /[?&]intro\b/.test(location.search);
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if ((!force && sessionStorage.getItem('terry-intro')) || reduce || !Element.prototype.animate) { intro.remove(); return; }
-    sessionStorage.setItem('terry-intro', '1');
+    if (reduce || !Element.prototype.animate) { intro.remove(); return; }
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    scrollTo(0, 0);
     document.documentElement.classList.add('intro-lock');
 
     const $ = id => document.getElementById(id);
