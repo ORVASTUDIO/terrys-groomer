@@ -230,32 +230,32 @@
 
   /* ===== Entradas al hacer scroll ===== */
   :root{--ease-out:cubic-bezier(.2,.7,.2,1);--ease-io:cubic-bezier(.65,0,.35,1)}
-  .rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease-out),transform 1s var(--ease-out);transition-delay:var(--dl,0ms)}
+  .rv{opacity:0;transform:translateY(18px);transition:opacity .5s var(--ease-out),transform .55s var(--ease-out);transition-delay:var(--dl,0ms)}
   .rv.in{opacity:1;transform:none}
   /* cascada: el contenedor no se mueve, sus elementos entran uno por uno */
   .stagger.rv{opacity:1;transform:none}
-  .stagger > *{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease-out),transform .9s var(--ease-out),background .3s;transition-delay:calc(var(--i,0) * 110ms)}
+  .stagger > *{opacity:0;transform:translateY(18px);transition:opacity .45s var(--ease-out),transform .5s var(--ease-out),background .3s;transition-delay:calc(var(--i,0) * 60ms)}
   .stagger.in > *{opacity:1;transform:none}
   .stagger.done > *{transition-delay:0ms}
   .services .service:hover{transform:translateY(-4px)}
   /* marcos de foto: se descubren de abajo hacia arriba y la foto se asienta */
-  .reveal-img{clip-path:inset(100% 0 0 0);transition:clip-path 1.2s var(--ease-io);transition-delay:calc(var(--i,0) * 110ms + 80ms)}
-  .reveal-img img{transform:scale(1.18);transition:transform 1.6s var(--ease-out);transition-delay:calc(var(--i,0) * 110ms + 80ms)}
+  .reveal-img{clip-path:inset(100% 0 0 0);transition:clip-path .7s var(--ease-io);transition-delay:calc(var(--i,0) * 60ms + 40ms)}
+  .reveal-img img{transform:scale(1.15);transition:transform 1s var(--ease-out);transition-delay:calc(var(--i,0) * 60ms + 40ms)}
   .in .reveal-img{clip-path:inset(0 0 0 0)}
   .in .reveal-img img{transform:none}
   .done .reveal-img img{transition:transform .6s var(--ease-out);transition-delay:0ms}
   /* portada: el arco de en medio primero, luego los dos de los lados */
   .hero.snap,.hero.snap *{transition:none!important}
   .hero-arches.rv{opacity:1;transform:none}
-  .hero-arches .arch{clip-path:inset(100% 0 0 0);transform:translateY(40px);transition:clip-path 1.3s var(--ease-io),transform 1.3s var(--ease-out)}
-  .hero-arches .arch img{transform:scale(1.2);transition:transform 1.8s var(--ease-out)}
+  .hero-arches .arch{clip-path:inset(100% 0 0 0);transform:translateY(30px);transition:clip-path .8s var(--ease-io),transform .8s var(--ease-out)}
+  .hero-arches .arch img{transform:scale(1.15);transition:transform 1.1s var(--ease-out)}
   .hero-arches.in .arch{clip-path:inset(0 0 0 0);transform:none}
   .hero-arches.in .arch img{transform:none}
   .hero-arches .arch:nth-child(2),.hero-arches .arch:nth-child(2) img{transition-delay:0ms}
-  .hero-arches .arch:nth-child(1),.hero-arches .arch:nth-child(1) img{transition-delay:300ms}
-  .hero-arches .arch:nth-child(3),.hero-arches .arch:nth-child(3) img{transition-delay:450ms}
+  .hero-arches .arch:nth-child(1),.hero-arches .arch:nth-child(1) img{transition-delay:160ms}
+  .hero-arches .arch:nth-child(3),.hero-arches .arch:nth-child(3) img{transition-delay:240ms}
   /* comparador de antes y después: se descubre como los arcos */
-  .compare.rv{opacity:1;transform:none;clip-path:inset(100% 0 0 0);transition:clip-path 1.3s var(--ease-io)}
+  .compare.rv{opacity:1;transform:none;clip-path:inset(100% 0 0 0);transition:clip-path .8s var(--ease-io)}
   .compare.rv.in{clip-path:inset(0 0 0 0)}
   @media(prefers-reduced-motion:reduce){.rv,.stagger > *{opacity:1!important;transform:none!important}.reveal-img,.hero-arches .arch,.compare.rv{clip-path:none!important;transform:none!important}.reveal-img img,.hero-arches .arch img{transform:none!important}.strip div{animation:none}html{scroll-behavior:auto}}
 
@@ -722,7 +722,7 @@
       setTimeout(() => {
         intro.classList.add('out');
         document.documentElement.classList.remove('intro-lock');
-        rest.forEach((el, k) => setTimeout(() => el.classList.add('in'), 80 + k * 110));
+        rest.forEach((el, k) => setTimeout(() => el.classList.add('in'), 60 + k * 70));
         setTimeout(() => { intro.remove(); heroLogo.style.transition = ''; }, 600);
       }, fly ? 780 : 0);
     }
